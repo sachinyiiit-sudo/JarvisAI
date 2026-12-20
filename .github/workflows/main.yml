@@ -15,6 +15,10 @@ jobs:
           unzip JarvisAI.zip -d /tmp/jarvis
           cp -r /tmp/jarvis/JarvisAI/. .
 
+      - name: Fix missing import
+        run: |
+          sed -i '/import androidx.compose.animation.core.FastOutSlowInEasing/a import androidx.compose.animation.core.animateFloat' app/src/main/java/com/jarvis/ai/ui/AiCore.kt
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
